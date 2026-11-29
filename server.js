@@ -1,3 +1,10 @@
+const { AUTH_USER, AUTH_PASS } = process.env;
+const variablesFaltantes = ['AUTH_USER', 'AUTH_PASS'].filter(nombre => !process.env[nombre]?.trim());
+if (variablesFaltantes.length > 0) {
+    console.error('Configura las variables de entorno requeridas: ' + variablesFaltantes.join(', '));
+    process.exit(1);
+}
+
 const express = require('express');
 const cors = require('cors');
 const basicAuth = require('express-basic-auth');
@@ -7,14 +14,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 1. CONFIGURACIÓN DE SEGURIDAD (Basic Auth)
-// Leemos el usuario y contraseña de las variables de entorno de Docker.
-// Si no existen (desarrollo local), usa 'santiago' y 'nuggets2026' por defecto.
-const USUARIO = process.env.AUTH_USER || 'santiago';
-const PASSWORD = process.env.AUTH_PASS || 'nuggets2026';
-
 app.use(basicAuth({
-    users: { [USUARIO]: PASSWORD },
+    users: { [AUTH_USER]: AUTH_PASS },
     challenge: true, // Fuerza al navegador a mostrar la ventana de login nativa
     unauthorizedResponse: 'Acceso denegado. Credenciales incorrectas o ausentes.'
 }));

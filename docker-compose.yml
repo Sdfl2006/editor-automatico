@@ -6,7 +6,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - NODE_ENV=production
-      - AUTH_USER=santiago
-      - AUTH_PASS=nuggets2026
+      NODE_ENV: production
+      AUTH_USER: "${AUTH_USER:?Configura AUTH_USER}"
+      AUTH_PASS: "${AUTH_PASS:?Configura AUTH_PASS}"
     restart: unless-stopped
